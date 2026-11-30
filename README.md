@@ -1,19 +1,49 @@
-# width probe
+# pitfall probe
 
+## P1 front matter title
+```mermaid
+---
+title: My report pipeline
+---
+flowchart LR
+  A["entries"] --> B["report"]
+```
+
+## P2 init directive
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#1f6feb22"}}}%%
+flowchart LR
+  A["entries"] --> B["report"]
+```
+
+## P3 HTML in label
 ```mermaid
 flowchart LR
-  N0["node 0 with some longer text"] --> N1["node 1"]
-  N1["node 1 with some longer text"] --> N2["node 2"]
-  N2["node 2 with some longer text"] --> N3["node 3"]
-  N3["node 3 with some longer text"] --> N4["node 4"]
-  N4["node 4 with some longer text"] --> N5["node 5"]
-  N5["node 5 with some longer text"] --> N6["node 6"]
-  N6["node 6 with some longer text"] --> N7["node 7"]
-  N7["node 7 with some longer text"] --> N8["node 8"]
-  N8["node 8 with some longer text"] --> N9["node 9"]
-  N9["node 9 with some longer text"] --> N10["node 10"]
-  N10["node 10 with some longer text"] --> N11["node 11"]
-  N11["node 11 with some longer text"] --> N12["node 12"]
-  N12["node 12 with some longer text"] --> N13["node 13"]
-  N13["node 13 with some longer text"] --> N14["node 14"]
+  A["<b>bold</b> and <br/>break"] --> B
 ```
+
+## P4 backtick markdown label
+```mermaid
+flowchart LR
+  A["`**bold** markdown`"] --> B
+```
+
+## P5 click link
+```mermaid
+flowchart LR
+  A["entries"]
+  click A "https://github.com"
+```
+
+## P6 semicolon in sequence
+```mermaid
+sequenceDiagram
+  A->>B: step one; step two
+```
+
+## P7 indented fence inside list
+- item
+  ```mermaid
+  flowchart LR
+    A --> B
+  ```
